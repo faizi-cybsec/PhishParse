@@ -170,7 +170,9 @@ def render_terminal(
 
     # Big verdict line
     reasons_str = "; ".join(defang_text(r) for r in verdict.reasons) or "No anomalies"
-    lines.append(f">>> VERDICT: {verdict.label.upper()} (Risk Score: {verdict.score}/100)")
+    lines.append(
+        f">>> VERDICT: {verdict.label.upper()} (Risk Score: {verdict.score}/100)"
+    )
     lines.append(f"    Reasons: {reasons_str}")
     lines.append("")
 
@@ -397,7 +399,7 @@ def render_html(msg: Message, verdict: Verdict, iocs: IOCSummary) -> str:
 <body>
 <div class="container">
   <h1>PhishParse Triage Report</h1>
-  <p class="muted">File: {esc(msg.filename)} | Subject: {esc(defang_text(msg.subject) or '(none)')}</p>
+  <p class="muted">File: {esc(msg.filename)} | Subject: {esc(defang_text(msg.subject) or "(none)")}</p>
 
   <div class="banner">
     <div class="verdict-title">{esc(verdict.label)} — Risk Score: {verdict.score}/100</div>
@@ -407,13 +409,13 @@ def render_html(msg: Message, verdict: Verdict, iocs: IOCSummary) -> str:
   <div class="panel">
     <h2>Header &amp; Authentication Summary</h2>
     <table>
-      <tr><th>From Display</th><td>{esc(defang_text(msg.from_display) or '(none)')}</td></tr>
-      <tr><th>From Address</th><td><code>{esc(defang_email(msg.from_address) if msg.from_address else '(none)')}</code></td></tr>
-      <tr><th>Reply-To</th><td><code>{esc(defang_email(msg.reply_to_address) if msg.reply_to_address else '(not set)')}</code></td></tr>
-      <tr><th>Return-Path</th><td><code>{esc(defang_email(msg.return_path_address) if msg.return_path_address else '(not set)')}</code></td></tr>
-      <tr><th>Sender</th><td><code>{esc(defang_email(msg.sender_address) if msg.sender_address else '(not set)')}</code></td></tr>
-      <tr><th>Date</th><td>{esc(msg.date or '(none)')}</td></tr>
-      <tr><th>Message-ID</th><td><code>{esc(defang_text(msg.message_id) or '(none)')}</code></td></tr>
+      <tr><th>From Display</th><td>{esc(defang_text(msg.from_display) or "(none)")}</td></tr>
+      <tr><th>From Address</th><td><code>{esc(defang_email(msg.from_address) if msg.from_address else "(none)")}</code></td></tr>
+      <tr><th>Reply-To</th><td><code>{esc(defang_email(msg.reply_to_address) if msg.reply_to_address else "(not set)")}</code></td></tr>
+      <tr><th>Return-Path</th><td><code>{esc(defang_email(msg.return_path_address) if msg.return_path_address else "(not set)")}</code></td></tr>
+      <tr><th>Sender</th><td><code>{esc(defang_email(msg.sender_address) if msg.sender_address else "(not set)")}</code></td></tr>
+      <tr><th>Date</th><td>{esc(msg.date or "(none)")}</td></tr>
+      <tr><th>Message-ID</th><td><code>{esc(defang_text(msg.message_id) or "(none)")}</code></td></tr>
       <tr><th>Received Chain</th><td>{len(msg.received_chain)} hop(s) | first={esc(first_hop)} | last={esc(last_hop)}</td></tr>
       <tr><th>SPF / DKIM / DMARC</th><td>SPF: <strong>{esc(msg.auth.spf)}</strong> | DKIM: <strong>{esc(msg.auth.dkim)}</strong> | DMARC: <strong>{esc(msg.auth.dmarc)}</strong> <span class="muted">(headers only — no live DNS)</span></td></tr>
     </table>
