@@ -50,9 +50,7 @@ def analyze_attachments(msg: Message) -> list[Finding]:
                     category="attachment",
                     severity="critical",
                     confidence="high",
-                    evidence=(
-                        f"{att.filename} (sha256: {att.sha256}, md5: {att.md5})"
-                    ),
+                    evidence=(f"{att.filename} (sha256: {att.sha256}, md5: {att.md5})"),
                     explanation=(
                         "The attachment uses a decoy extension followed by an executable or "
                         "script extension (e.g. .pdf.exe) to trick users into running malware."
@@ -72,9 +70,7 @@ def analyze_attachments(msg: Message) -> list[Finding]:
                     category="attachment",
                     severity="high",
                     confidence="high",
-                    evidence=(
-                        f"{att.filename} (sha256: {att.sha256}, md5: {att.md5})"
-                    ),
+                    evidence=(f"{att.filename} (sha256: {att.sha256}, md5: {att.md5})"),
                     explanation=(
                         f"Attachments ending in '{final_ext}' can execute code or macros "
                         "directly on an endpoint."
