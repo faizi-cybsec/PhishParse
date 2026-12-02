@@ -101,32 +101,33 @@ def analyze_headers(msg: Message) -> list[Finding]:
         else:
             # Check if display name claims a known brand without an official domain
             for brand in BRANDS:
-                if re.search(rf"\b{re.escape(brand)}\b", display_lower):
-                    if not is_official_brand_domain(msg.from_domain, brand):
-                        findings.append(
-                            Finding(
-                                rule_id="HDR-001",
-                                title=f"From display name claims '{brand}' from non-official domain",
-                                category="header",
-                                severity="high",
-                                confidence="high",
-                                evidence=(
-                                    f"Display: '{msg.from_display}' | "
-                                    f"From: {defang_email(msg.from_address)}"
-                                ),
-                                explanation=(
-                                    f"The display name references '{brand}', but the sending "
-                                    f"domain '{defang_domain(msg.from_domain)}' is not an "
-                                    f"official {brand} domain."
-                                ),
-                                check_next=(
-                                    "Verify whether this sender is an authorized third-party "
-                                    "vendor; otherwise treat as brand impersonation."
-                                ),
-                                mitre_technique="T1566.002",
-                            )
+                if re.search(
+                    rf"\b{re.escape(brand)}\b", display_lower
+                ) and not is_official_brand_domain(msg.from_domain, brand):
+                    findings.append(
+                        Finding(
+                            rule_id="HDR-001",
+                            title=f"From display name claims '{brand}' from non-official domain",
+                            category="header",
+                            severity="high",
+                            confidence="high",
+                            evidence=(
+                                f"Display: '{msg.from_display}' | "
+                                f"From: {defang_email(msg.from_address)}"
+                            ),
+                            explanation=(
+                                f"The display name references '{brand}', but the sending "
+                                f"domain '{defang_domain(msg.from_domain)}' is not an "
+                                f"official {brand} domain."
+                            ),
+                            check_next=(
+                                "Verify whether this sender is an authorized third-party "
+                                "vendor; otherwise treat as brand impersonation."
+                            ),
+                            mitre_technique="T1566.002",
                         )
-                        break
+                    )
+                    break
 
     # 2. Reply-To differs from From
     if (
@@ -187,7 +188,11 @@ def analyze_headers(msg: Message) -> list[Finding]:
         )
 
     # 4. Sender differs from From
-    if msg.sender_address and msg.from_address and msg.sender_address != msg.from_address:
+    if (
+        msg.sender_address
+        and msg.from_address
+        and msg.sender_address != msg.from_address
+    ):
         findings.append(
             Finding(
                 rule_id="HDR-004",
