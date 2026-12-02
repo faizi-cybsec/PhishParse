@@ -1,5 +1,10 @@
 # PhishParse
 
+[![CI](https://github.com/faizi-cybsec/PhishParse/actions/workflows/ci.yml/badge.svg)](https://github.com/faizi-cybsec/PhishParse/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/faizi-cybsec/PhishParse)](https://github.com/faizi-cybsec/PhishParse/releases)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Feed it an `.eml`, get a triage verdict — before the user clicks.**
 
 PhishParse is an offline, zero-dependency phishing email triage tool built for SOC L1 analysts. Phishing is the #1 L1 queue, yet analysts still triage it by hand — pasting headers into web tools, copying URLs one by one, and eyeballing sender mismatches. PhishParse parses a saved `.eml` file using Python's standard library and outputs a structured verdict, defanged IOCs, MITRE ATT&CK mappings, and concrete "check next" steps in under a second.
@@ -39,6 +44,14 @@ phishparse triage samples/phishing.eml --format json --output report.json
 CI / scripting flags:
 - `--fail-on suspicious` (or `likely-phishing`) exits with code `1` when the verdict meets or exceeds that level.
 - `--show-body` (opt-in) prints the defanged plain-text body; bodies are hidden by default.
+
+---
+
+## Sample Report
+
+![PhishParse HTML triage report](docs/report.png)
+
+*The HTML report for `samples/phishing.eml` — **Likely phishing, 100/100**: the `Invoice.pdf.exe` double-extension attachment (critical), SPF/DMARC failures, Reply-To and Return-Path mismatches, a link-text mismatch and an IP-literal URL — every IOC defanged, every finding with a "check next" step.*
 
 ---
 
