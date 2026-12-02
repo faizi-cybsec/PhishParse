@@ -37,9 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     subparsers = parser.add_subparsers(dest="command")
 
-    triage_p = subparsers.add_parser(
-        "triage", help="Triage a saved .eml file offline."
-    )
+    triage_p = subparsers.add_parser("triage", help="Triage a saved .eml file offline.")
     triage_p.add_argument("eml_path", help="Path to the .eml file to triage.")
     triage_p.add_argument(
         "--format",
