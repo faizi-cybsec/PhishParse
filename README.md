@@ -101,7 +101,14 @@ CI / scripting flags:
 PhishParse/
 ├── pyproject.toml
 ├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
+├── Makefile
+├── uv.lock
+├── docs/
+│   └── report.png
 ├── phishparse/
 │   ├── __init__.py
 │   ├── cli.py
