@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/faizi-cybsec/PhishParse/security/advisories/new
+    about: Please report parser-safety or defanging issues privately, not as a public issue.
