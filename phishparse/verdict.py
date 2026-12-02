@@ -7,7 +7,12 @@ import re
 from phishparse.attachments import analyze_attachments
 from phishparse.headers import analyze_headers
 from phishparse.models import ExtractedURL, Finding, IOCSummary, Message, Verdict
-from phishparse.urls import BRANDS, defang_domain, extract_urls_and_iocs, is_official_brand_domain
+from phishparse.urls import (
+    BRANDS,
+    defang_domain,
+    extract_urls_and_iocs,
+    is_official_brand_domain,
+)
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 
@@ -124,32 +129,33 @@ def analyze_body_signals(
         if d
     }
     for brand in BRANDS:
-        if re.search(rf"\b{re.escape(brand)}\b", corpus):
-            if not any(is_official_brand_domain(d, brand) for d in all_domains):
-                dom_list = ", ".join(defang_domain(d) for d in sorted(all_domains)[:4])
-                findings.append(
-                    Finding(
-                        rule_id="BODY-004",
-                        title=f"Mismatched branding: '{brand}' mentioned without official domain",
-                        category="body",
-                        severity="medium",
-                        confidence="medium",
-                        evidence=(
-                            f"Brand '{brand}' in body; observed domains: "
-                            f"{dom_list or 'none'}"
-                        ),
-                        explanation=(
-                            f"The email references '{brand}', yet none of the sender or "
-                            f"embedded URL domains belong to {brand}'s official domains."
-                        ),
-                        check_next=(
-                            "Confirm whether a third-party service is expected to send on "
-                            f"behalf of {brand}."
-                        ),
-                        mitre_technique="T1566.002",
-                    )
+        if re.search(rf"\b{re.escape(brand)}\b", corpus) and not any(
+            is_official_brand_domain(d, brand) for d in all_domains
+        ):
+            dom_list = ", ".join(defang_domain(d) for d in sorted(all_domains)[:4])
+            findings.append(
+                Finding(
+                    rule_id="BODY-004",
+                    title=f"Mismatched branding: '{brand}' mentioned without official domain",
+                    category="body",
+                    severity="medium",
+                    confidence="medium",
+                    evidence=(
+                        f"Brand '{brand}' in body; observed domains: "
+                        f"{dom_list or 'none'}"
+                    ),
+                    explanation=(
+                        f"The email references '{brand}', yet none of the sender or "
+                        f"embedded URL domains belong to {brand}'s official domains."
+                    ),
+                    check_next=(
+                        "Confirm whether a third-party service is expected to send on "
+                        f"behalf of {brand}."
+                    ),
+                    mitre_technique="T1566.002",
                 )
-                break
+            )
+            break
 
     return findings
 
@@ -173,11 +179,15 @@ def compute_verdict(msg: Message, findings: list[Finding]) -> Verdict:
     if not msg.text_body and not msg.html_body and not msg.attachments:
         missing.append("message body and attachments")
 
-    if not msg.raw_headers or (not msg.from_address and not msg.text_body and not msg.html_body):
+    if not msg.raw_headers or (
+        not msg.from_address and not msg.text_body and not msg.html_body
+    ):
         return Verdict(
             label="Inconclusive",
             score=score,
-            reasons=[f"Message could not be parsed well enough to judge (missing: {', '.join(missing)})."],
+            reasons=[
+                f"Message could not be parsed well enough to judge (missing: {', '.join(missing)})."
+            ],
             findings=ordered,
         )
 
@@ -240,8 +250,6 @@ def triage_message(
     attachment_findings = analyze_attachments(msg)
     body_findings = analyze_body_signals(msg, extracted_urls)
 
-    all_findings = (
-        header_findings + url_findings + attachment_findings + body_findings
-    )
+    all_findings = header_findings + url_findings + attachment_findings + body_findings
     verdict = compute_verdict(msg, all_findings)
     return verdict, extracted_urls, iocs
