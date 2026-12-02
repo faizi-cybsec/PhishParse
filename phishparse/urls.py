@@ -231,7 +231,9 @@ def _extract_domain_from_visible_text(text: str) -> str:
     return candidate
 
 
-def extract_urls_and_iocs(msg: Message) -> tuple[list[ExtractedURL], IOCSummary, list[Finding]]:
+def extract_urls_and_iocs(
+    msg: Message,
+) -> tuple[list[ExtractedURL], IOCSummary, list[Finding]]:
     """Extract URLs, domains, IPs, and emails, and flag URL-based findings."""
     raw_candidates: list[tuple[str, str, str | None]] = []
 
