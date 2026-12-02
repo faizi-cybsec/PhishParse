@@ -19,6 +19,10 @@ env/
 .coverage
 htmlcov/
 
+# Linters / type checkers
+.mypy_cache/
+.ruff_cache/
+
 # Editors / OS
 .vscode/
 .idea/
