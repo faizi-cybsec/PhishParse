@@ -6,7 +6,7 @@ from phishparse.parse import parse_eml_bytes
 
 def test_matching_headers_produce_no_findings() -> None:
     raw = (
-        b"From: \"Acme Support\" <support@acme.example.com>\r\n"
+        b'From: "Acme Support" <support@acme.example.com>\r\n'
         b"Reply-To: support@acme.example.com\r\n"
         b"Return-Path: <support@acme.example.com>\r\n"
         b"Sender: support@acme.example.com\r\n"
@@ -25,7 +25,7 @@ def test_matching_headers_produce_no_findings() -> None:
 
 def test_header_mismatches_flagged() -> None:
     raw = (
-        b"From: \"Microsoft Support\" <help@gmail.com>\r\n"
+        b'From: "Microsoft Support" <help@gmail.com>\r\n'
         b"Reply-To: thief@evil.example.net\r\n"
         b"Return-Path: <bounce@other.example.org>\r\n"
         b"Sender: agent@mailer.example.org\r\n"
