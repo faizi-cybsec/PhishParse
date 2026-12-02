@@ -1,0 +1,10 @@
+{
+  "microsoft": ["microsoft.com", "live.com", "outlook.com", "office.com", "microsoftonline.com"],
+  "google": ["google.com", "gmail.com", "accounts.google.com", "googleapis.com"],
+  "paypal": ["paypal.com"],
+  "amazon": ["amazon.com", "aws.amazon.com"],
+  "apple": ["apple.com", "icloud.com"],
+  "netflix": ["netflix.com"],
+  "facebook": ["facebook.com", "fb.com", "meta.com"],
+  "linkedin": ["linkedin.com"]
+}

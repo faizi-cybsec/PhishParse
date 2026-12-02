@@ -1,0 +1,65 @@
+Return-Path: <bounce@relay-node.example.org>
+Received: from mail.corp.example.net (mail.corp.example.net [203.0.113.99])
+	by mx.corp.example.net with ESMTPS id abc12345
+	for <analyst@corp.example.net>; Tue, 01 Dec 2026 09:15:22 +0000
+Received: from unknown-sender.example.org ([203.0.113.45])
+	by mail.corp.example.net with ESMTP id xyz98765
+	for <analyst@corp.example.net>; Tue, 01 Dec 2026 09:15:18 +0000
+Authentication-Results: mx.corp.example.net;
+	spf=fail (mx.corp.example.net: domain of relay-node.example.org does not designate 203.0.113.45 as permitted sender) smtp.mailfrom=relay-node.example.org;
+	dkim=none;
+	dmarc=fail (p=REJECT sp=REJECT dis=NONE) header.from=micros0ft-secure.example.com
+From: "Microsoft Support" <support@micros0ft-secure.example.com>
+Reply-To: urgent-verify@freemail-drop.example.net
+To: analyst@corp.example.net
+Subject: URGENT: Your account will be suspended in 24 hours
+Date: Tue, 01 Dec 2026 09:15:15 +0000
+Message-ID: <20261201091515.10492@micros0ft-secure.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_Main_001"
+
+------=_Part_Main_001
+Content-Type: multipart/alternative; boundary="----=_Part_Alt_002"
+
+------=_Part_Alt_002
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+We detected an unusual sign-in on your Microsoft account.
+Your account will be suspended in 24 hours unless you verify immediately.
+
+Please sign in to verify and confirm your password using one of the links below:
+- Direct portal: http://203.0.113.45/login
+- Quick mirror: https://bit.ly/3xPhishDemo
+
+See the attached Invoice.pdf.exe for your account statement.
+
+Regards,
+Microsoft Support
+------=_Part_Alt_002
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html>
+<body>
+<p>Dear Customer,</p>
+<p>We detected an unusual sign-in on your Microsoft account.
+<strong>Your account will be suspended in 24 hours</strong> unless you verify immediately.</p>
+<p>Please sign in to verify and confirm your password at:
+<a href="https://micros0ft-secure.example.com/auth/login">https://login.microsoft.com</a></p>
+<p>Backup link: <a href="https://bit.ly/3xPhishDemo">Verify Mirror</a></p>
+<p>Direct link: <a href="http://203.0.113.45/login">Portal</a></p>
+</body>
+</html>
+
+------=_Part_Alt_002--
+
+------=_Part_Main_001
+Content-Type: application/octet-stream; name="Invoice.pdf.exe"
+Content-Disposition: attachment; filename="Invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+UEhJU0hQQVJTRS1IQVJNTEVTUy1TQU1QTEUtUEFZTE9BRAo=
+------=_Part_Main_001--

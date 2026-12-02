@@ -1,0 +1,51 @@
+Return-Path: <newsletter@acme-corp.example.com>
+Received: from mx.recipient.example.net (mx.recipient.example.net [203.0.113.20])
+	by mailstore.recipient.example.net with ESMTPS id legit002
+	for <reader@recipient.example.net>; Tue, 01 Dec 2026 10:00:05 +0000
+Received: from mail.acme-corp.example.com ([203.0.113.10])
+	by mx.recipient.example.net with ESMTPS id legit001
+	for <reader@recipient.example.net>; Tue, 01 Dec 2026 10:00:01 +0000
+Authentication-Results: mx.recipient.example.net;
+	spf=pass smtp.mailfrom=acme-corp.example.com;
+	dkim=pass header.d=acme-corp.example.com;
+	dmarc=pass action=none header.from=acme-corp.example.com
+From: "Acme Engineering Digest" <newsletter@acme-corp.example.com>
+Reply-To: newsletter@acme-corp.example.com
+To: reader@recipient.example.net
+Subject: Acme Monthly Engineering Notes - December 2026
+Date: Tue, 01 Dec 2026 10:00:00 +0000
+Message-ID: <20261201100000.4401@acme-corp.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_Legit_001"
+
+------=_Part_Legit_001
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Alex,
+
+Here is our monthly summary of engineering updates and release notes.
+
+Read the full post:
+https://acme-corp.example.com/blog/december-2026
+
+Manage preferences:
+https://acme-corp.example.com/preferences
+
+Best,
+Acme Engineering Team
+------=_Part_Legit_001
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html>
+<body>
+<p>Hello Alex,</p>
+<p>Here is our monthly summary of engineering updates and release notes.</p>
+<p><a href="https://acme-corp.example.com/blog/december-2026">Read the full post</a></p>
+<p><a href="https://acme-corp.example.com/preferences">Manage preferences</a></p>
+<p>Best,<br>Acme Engineering Team</p>
+</body>
+</html>
+
+------=_Part_Legit_001--

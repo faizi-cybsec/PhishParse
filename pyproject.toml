@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishparse"
+version = "1.0.0"
+description = "Feed it an .eml, get a triage verdict — before the user clicks."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Faizan Ahmed" }
+]
+keywords = ["phishing", "soc", "email", "triage", "eml", "cybersecurity", "dfir"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/faizi-cybsec/PhishParse"
+Repository = "https://github.com/faizi-cybsec/PhishParse"
+
+[project.scripts]
+phishparse = "phishparse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phishparse*"]
+
+[tool.setuptools.package-data]
+phishparse = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
