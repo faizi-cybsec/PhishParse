@@ -18,9 +18,7 @@ from phishparse.models import AttachmentInfo, AuthResults, Message, ReceivedHop
 
 _RECEIVED_FROM_RE = re.compile(r"\bfrom\s+([^\s\(\);]+)", re.IGNORECASE)
 _RECEIVED_BY_RE = re.compile(r"\bby\s+([^\s\(\);]+)", re.IGNORECASE)
-_RECEIVED_IP_RE = re.compile(
-    r"[\[\(]((?:IPv6:)?[0-9a-fA-F:\.]{3,45})[\]\)]"
-)
+_RECEIVED_IP_RE = re.compile(r"[\[\(]((?:IPv6:)?[0-9a-fA-F:\.]{3,45})[\]\)]")
 
 
 def _extract_domain(addr: str) -> str:
@@ -41,9 +39,7 @@ def _safe_header_str(raw_val: object) -> str:
             decoded: list[str] = []
             for chunk, charset in parts:
                 if isinstance(chunk, bytes):
-                    decoded.append(
-                        chunk.decode(charset or "utf-8", errors="replace")
-                    )
+                    decoded.append(chunk.decode(charset or "utf-8", errors="replace"))
                 else:
                     decoded.append(chunk)
             return "".join(decoded).strip()
@@ -138,12 +134,19 @@ def parse_eml_bytes(raw_bytes: bytes, filename: str = "<memory>") -> Message:
         warnings.append("Input .eml file is empty.")
         return Message(filename=filename, parse_warnings=warnings)
 
+    msg: email.message.Message
     try:
-        msg = email.parser.BytesParser(policy=email.policy.default).parsebytes(raw_bytes)
+        msg = email.parser.BytesParser(policy=email.policy.default).parsebytes(
+            raw_bytes
+        )
     except Exception as exc:
-        warnings.append(f"Primary email parser failed ({exc}); falling back to compat32.")
+        warnings.append(
+            f"Primary email parser failed ({exc}); falling back to compat32."
+        )
         try:
-            msg = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(raw_bytes)
+            msg = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(
+                raw_bytes
+            )
         except Exception as exc2:
             warnings.append(f"Fallback email parser failed: {exc2}")
             return Message(filename=filename, parse_warnings=warnings)
@@ -159,12 +162,8 @@ def parse_eml_bytes(raw_bytes: bytes, filename: str = "<memory>") -> Message:
     rt_display, rt_addr, rt_dom = _parse_address_field(
         _safe_header_str(msg.get("Reply-To"))
     )
-    _, rp_addr, rp_dom = _parse_address_field(
-        _safe_header_str(msg.get("Return-Path"))
-    )
-    _, snd_addr, snd_dom = _parse_address_field(
-        _safe_header_str(msg.get("Sender"))
-    )
+    _, rp_addr, rp_dom = _parse_address_field(_safe_header_str(msg.get("Return-Path")))
+    _, snd_addr, snd_dom = _parse_address_field(_safe_header_str(msg.get("Sender")))
 
     subject = _safe_header_str(msg.get("Subject"))
     date_str = _safe_header_str(msg.get("Date"))
