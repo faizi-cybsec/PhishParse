@@ -16,7 +16,9 @@ def _make_eml_with_attachment(filename: str, content: bytes) -> bytes:
         b'Content-Type: multipart/mixed; boundary="B1"\r\n\r\n'
         b"--B1\r\nContent-Type: text/plain\r\n\r\nSee attached.\r\n"
         b"--B1\r\n"
-        + f'Content-Type: application/octet-stream; name="{filename}"\r\n'.encode("ascii")
+        + f'Content-Type: application/octet-stream; name="{filename}"\r\n'.encode(
+            "ascii"
+        )
         + f'Content-Disposition: attachment; filename="{filename}"\r\n'.encode("ascii")
         + b"Content-Transfer-Encoding: base64\r\n\r\n"
         + b64.encode("ascii")
