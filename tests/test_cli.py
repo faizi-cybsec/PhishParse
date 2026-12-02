@@ -18,9 +18,7 @@ def test_cli_fail_on_triggers_exit_1() -> None:
     )
     assert rc_phish == 1
 
-    rc_legit = main(
-        ["triage", str(SAMPLES / "legit.eml"), "--fail-on", "suspicious"]
-    )
+    rc_legit = main(["triage", str(SAMPLES / "legit.eml"), "--fail-on", "suspicious"])
     assert rc_legit == 0
 
 
