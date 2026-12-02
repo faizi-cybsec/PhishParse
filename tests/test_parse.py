@@ -21,7 +21,9 @@ def test_parse_phishing_sample() -> None:
     att = msg.attachments[0]
     assert att.filename == "Invoice.pdf.exe"
     assert att.md5 == "efc01120bdf9014f470ce115fa9d1141"
-    assert att.sha256 == "b27959ee3ee8f0777404bcddffca15012957ab67d5b7f6b453476a9a3114ba00"
+    assert (
+        att.sha256 == "b27959ee3ee8f0777404bcddffca15012957ab67d5b7f6b453476a9a3114ba00"
+    )
 
 
 def test_parse_legit_sample() -> None:
